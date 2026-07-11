@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bintang - Full Stack Developer | Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50: '#f0f1f5', 100: '#d9dce6', 200: '#b3b9cd', 300: '#8d96b4', 400: '#67739b', 500: '#1a1f36', 600: '#151a2e', 700: '#101425', 800: '#0b0e1c', 900: '#060913' },
+                        gold: { 50: '#fefdf4', 100: '#fdf9de', 200: '#fbf3bd', 300: '#f8ed9c', 400: '#d4a853', 500: '#c49b38', 600: '#b08930', 700: '#8c6d26', 800: '#68521d', 900: '#443613' },
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a' }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        html { scroll-behavior: smooth; }
+
+        .elegant-divider {
+            display: flex; align-items: center; gap: 16px;
+        }
+        .elegant-divider::before, .elegant-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, #d4a853, transparent);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4a853 0%, #f8ed9c 50%, #c49b38 100%);
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, #d4a853 0%, #f8ed9c 50%, #c49b38 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-bg {
+            background: linear-gradient(160deg, #0b0e1c 0%, #1a1f36 40%, #101425 100%);
+        }
+
+        .skill-bar-fill {
+            background: linear-gradient(90deg, #d4a853, #c49b38);
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-elegant {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+        }
+        .card-elegant:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(212, 168, 83, 0.2);
+        }
+
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .timeline-dot {
+            width: 14px; height: 14px; border-radius: 50%;
+            background: linear-gradient(135deg, #d4a853, #f8ed9c);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.2);
+        }
+
+        .social-link {
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(212, 168, 83, 0.3);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-toggle {
+            position: fixed; bottom: 28px; right: 28px; z-index: 1000;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, #1a1f36, #0b0e1c);
+            border: 2px solid #d4a853;
+            color: #d4a853; font-size: 24px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(212, 168, 83, 0.4);
+        }
+
+        .chatbot-window {
+            position: fixed; bottom: 100px; right: 28px; z-index: 999;
+            width: 380px; max-height: 520px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+        .chatbot-window.active { display: flex; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1a1f36, #101425);
+            color: #fff; padding: 16px 20px;
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .chat-messages {
+            flex: 1; overflow-y: auto; padding: 16px;
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: 320px; min-height: 200px;
+            background: #fafafa;
+        }
+
+        .chat-bubble {
+            max-width: 80%; padding: 10px 14px; border-radius: 14px;
+            font-size: 14px; line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .chat-bubble.bot {
+            background: #fff; color: #334155;
+            border: 1px solid #e2e8f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #1a1f36, #0b0e1c);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            padding: 12px 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex; gap: 8px;
+            background: #fff;
+        }
+
+        .chat-input-area input {
+            flex: 1; border: 1px solid #e2e8f0; border-radius: 10px;
+            padding: 10px 14px; font-size: 14px; outline: none;
+            transition: border-color 0.3s;
+        }
+        .chat-input-area input:focus { border-color: #d4a853; }
+
+        .chat-send-btn {
+            width: 42px; height: 42px; border-radius: 10px;
+            background: linear-gradient(135deg, #1a1f36, #0b0e1c);
+            color: #d4a853; border: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .chat-send-btn:hover {
+            box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+        }
+
+        .typing-indicator span {
+            display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+            background: #94a3b8; margin: 0 2px;
+            animation: typing 1.2s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        .quick-replies {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            padding: 0 16px 12px;
+        }
+        .quick-reply {
+            padding: 6px 12px; border-radius: 20px;
+            border: 1px solid #d4a853; color: #1a1f36;
+            font-size: 12px; cursor: pointer;
+            background: #fff; transition: all 0.2s;
+        }
+        .quick-reply:hover {
+            background: #d4a853; color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-slate-700">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl font-bold text-navy-500 tracking-tight">
+                Bintang<span class="gold-text">.</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#tentang" class="text-sm font-medium text-slate-500 hover:text-gold-400 transition-colors">Tentang</a>
+                <a href="#skills" class="text-sm font-medium text-slate-500 hover:text-gold-400 transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="text-sm font-medium text-slate-500 hover:text-gold-400 transition-colors">Pengalaman</a>
+                <a href="#portofolio" class="text-sm font-medium text-slate-500 hover:text-gold-400 transition-colors">Portofolio</a>
+                <a href="#kontak" class="ml-2 px-6 py-2.5 bg-navy-500 text-white text-sm font-medium rounded-lg hover:bg-navy-600 transition-colors">
+                    Hubungi Saya
+                </a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-navy-500 text-xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3">
+            <a href="#tentang" class="block text-sm font-medium text-slate-600 hover:text-gold-400">Tentang</a>
+            <a href="#skills" class="block text-sm font-medium text-slate-600 hover:text-gold-400">Keahlian</a>
+            <a href="#pengalaman" class="block text-sm font-medium text-slate-600 hover:text-gold-400">Pengalaman</a>
+            <a href="#portofolio" class="block text-sm font-medium text-slate-600 hover:text-gold-400">Portofolio</a>
+            <a href="#kontak" class="block text-sm font-medium text-white bg-navy-500 text-center py-2.5 rounded-lg hover:bg-navy-600">Hubungi Saya</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <!-- Subtle decorative elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 right-10 w-72 h-72 border border-gold-400 opacity-10 rounded-full"></div>
+            <div class="absolute bottom-20 left-10 w-96 h-96 border border-gold-400 opacity-5 rounded-full"></div>
+            <div class="absolute top-1/2 left-1/3 w-48 h-48 border border-gold-400 opacity-5 rounded-full"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 py-32 relative z-10 w-full">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left: Text -->
+                <div>
+                    <div class="inline-block px-4 py-1.5 border border-gold-400 text-gold-400 text-xs font-medium tracking-widest uppercase rounded-full mb-8">
+                        Full Stack Developer
+                    </div>
+                    <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6">
+                        Bintang
+                    </h1>
+                    <p class="text-2xl md:text-3xl font-serif italic text-slate-400 mb-6">
+                        Full Stack Developer & UI/UX Designer
+                    </p>
+                    <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-lg">
+                        Mengubah ide menjadi solusi digital yang inovatif dan elegan.
+                        Saya membantu bisnis Anda berkembang dengan teknologi terkini.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#portofolio" class="inline-flex items-center justify-center px-8 py-4 gold-gradient text-navy-500 font-semibold rounded-lg hover:shadow-lg hover:shadow-gold-400/20 transition-all duration-300">
+                            <i class="fas fa-briefcase mr-2" aria-hidden="true"></i>Lihat Portofolio
+                        </a>
+                        <a href="#kontak" class="inline-flex items-center justify-center px-8 py-4 border border-gold-400 text-gold-400 font-semibold rounded-lg hover:bg-gold-400 hover:text-navy-500 transition-all duration-300">
+                            <i class="fas fa-envelope mr-2" aria-hidden="true"></i>Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Profile Image -->
+                <div class="hidden md:flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-full border-2 border-gold-400 flex items-center justify-center" style="background: rgba(26, 31, 54, 0.8); backdrop-filter: blur(10px);">
+                            <div class="w-72 h-72 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #1a1f36, #0b0e1c); border: 1px solid rgba(212,168,83,0.2);">
+                                <i class="fas fa-user text-7xl text-gold-400 opacity-60"></i>
+                            </div>
+                        </div>
+                        <!-- Decorative dots -->
+                        <div class="absolute -top-4 -right-4 w-3 h-3 rounded-full gold-gradient"></div>
+                        <div class="absolute top-1/2 -left-6 w-2 h-2 rounded-full gold-gradient"></div>
+                        <div class="absolute -bottom-4 right-10 w-2 h-2 rounded-full gold-gradient"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-gold-400 text-lg opacity-60"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <p class="text-gold-400 text-sm font-medium tracking-widest uppercase mb-3">Tentang Saya</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy-500 mb-6">Perjalanan Saya</h2>
+                <div class="elegant-divider max-w-xs mx-auto">
+                    <div class="w-2 h-2 gold-gradient rounded-full flex-shrink-0"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6">
+                        Sebagai seorang Full Stack Developer dengan pengalaman lebih dari 5 tahun,
+                        saya memiliki passion untuk menciptakan solusi digital yang tidak hanya fungsional
+                        tetapi juga memberikan pengalaman luar biasa bagi pengguna.
+                    </p>
+                    <p class="text-slate-500 leading-relaxed mb-10">
+                        Saya percaya bahwa setiap proyek yang saya kerjakan harus memberikan nilai tambah
+                        bagi klien dan pengguna akhir. Dengan kombinasi keterampilan teknis dan pemahaman
+                        desain, saya siap membantu mewujudkan visi digital Anda.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="text-center p-4 border border-slate-100 rounded-xl">
+                            <div class="text-3xl font-bold gold-text font-serif mb-1">50+</div>
+                            <div class="text-slate-400 text-sm">Proyek Selesai</div>
+                        </div>
+                        <div class="text-center p-4 border border-slate-100 rounded-xl">
+                            <div class="text-3xl font-bold gold-text font-serif mb-1">30+</div>
+                            <div class="text-slate-400 text-sm">Klien Puas</div>
+                        </div>
+                        <div class="text-center p-4 border border-slate-100 rounded-xl">
+                            <div class="text-3xl font-bold gold-text font-serif mb-1">5+</div>
+                            <div class="text-slate-400 text-sm">Tahun Pengalaman</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-up">
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100">
+                        <h4 class="font-serif text-xl font-bold text-navy-500 mb-6">Informasi Pribadi</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-navy-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-user text-gold-400 text-sm"></i>
+                                </div>
+                                <div><span class="text-slate-400 text-sm">Nama</span><br><span class="font-medium text-navy-500">Bintang</span></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-navy-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-gold-400 text-sm"></i>
+                                </div>
+                                <div><span class="text-slate-400 text-sm">Lokasi</span><br><span class="font-medium text-navy-500">Indonesia</span></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-navy-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-gold-400 text-sm"></i>
+                                </div>
+                                <div><span class="text-slate-400 text-sm">Email</span><br><span class="font-medium text-navy-500">bintang@example.com</span></div>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-navy-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-briefcase text-gold-400 text-sm"></i>
+                                </div>
+                                <div><span class="text-slate-400 text-sm">Status</span><br><span class="font-medium text-green-600">Tersedia untuk proyek</span></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <p class="text-gold-400 text-sm font-medium tracking-widest uppercase mb-3">Keahlian</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy-500 mb-6">Yang Saya Kuasai</h2>
+                <div class="elegant-divider max-w-xs mx-auto">
+                    <div class="w-2 h-2 gold-gradient rounded-full flex-shrink-0"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Technical Skills -->
+                <div class="fade-up">
+                    <h3 class="font-serif text-2xl font-bold text-navy-500 mb-8">
+                        Keterampilan Teknis
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-navy-500">JavaScript / TypeScript</span>
+                                <span class="text-sm text-gold-500 font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-navy-500">React / Next.js</span>
+                                <span class="text-sm text-gold-500 font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-navy-500">Node.js / Express</span>
+                                <span class="text-sm text-gold-500 font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-navy-500">Python / Django</span>
+                                <span class="text-sm text-gold-500 font-semibold">82%</span>
+                            </div>
+                            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full" style="width: 82%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-navy-500">Database (PostgreSQL, MongoDB)</span>
+                                <span class="text-sm text-gold-500 font-semibold">85%</span>
+                            </div>
+                            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full rounded-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="fade-up">
+                    <h3 class="font-serif text-2xl font-bold text-navy-500 mb-8">
+                        Tools & Teknologi
+                    </h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-react text-3xl text-cyan-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">React</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-node-js text-3xl text-green-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Node.js</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-python text-3xl text-blue-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Python</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-git-alt text-3xl text-orange-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Git</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-docker text-3xl text-blue-400 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Docker</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-aws text-3xl text-yellow-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">AWS</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-figma text-3xl text-pink-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Figma</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fab fa-linux text-3xl text-slate-600 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">Linux</span>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl text-center card-elegant border border-slate-100">
+                            <i class="fas fa-database text-3xl text-purple-500 mb-3"></i>
+                            <span class="text-xs font-medium text-navy-500">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="pengalaman" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <p class="text-gold-400 text-sm font-medium tracking-widest uppercase mb-3">Pengalaman</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy-500 mb-6">Karir Profesional</h2>
+                <div class="elegant-divider max-w-xs mx-auto">
+                    <div class="w-2 h-2 gold-gradient rounded-full flex-shrink-0"></div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="absolute left-6 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-px bg-slate-200"></div>
+
+                <!-- Experience 1 -->
+                <div class="relative flex flex-col md:flex-row items-start mb-16 fade-up">
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 ml-16 md:ml-0">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 card-elegant">
+                            <span class="inline-block px-4 py-1 bg-navy-500 text-gold-400 text-xs font-semibold tracking-wider uppercase rounded-full mb-3">2022 — Sekarang</span>
+                            <h4 class="text-lg font-serif font-bold text-navy-500 mb-1">Senior Full Stack Developer</h4>
+                            <p class="text-gold-500 text-sm font-medium mb-3">Tech Company XYZ</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Memimpin tim pengembangan untuk proyek-proyek besar,
+                                mengoptimalkan performa aplikasi, dan mentoring junior developer.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[18px] md:left-1/2 md:-translate-x-1/2 timeline-dot z-10 mt-6"></div>
+                    <div class="hidden md:block w-full md:w-1/2 md:pl-12"></div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative flex flex-col md:flex-row items-start mb-16 fade-up">
+                    <div class="hidden md:block w-full md:w-1/2 md:pr-12"></div>
+                    <div class="absolute left-[18px] md:left-1/2 md:-translate-x-1/2 timeline-dot z-10 mt-6"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 ml-16 md:ml-0">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 card-elegant">
+                            <span class="inline-block px-4 py-1 bg-navy-500 text-gold-400 text-xs font-semibold tracking-wider uppercase rounded-full mb-3">2020 — 2022</span>
+                            <h4 class="text-lg font-serif font-bold text-navy-500 mb-1">Full Stack Developer</h4>
+                            <p class="text-gold-500 text-sm font-medium mb-3">Startup ABC</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Mengembangkan aplikasi web dari nol menggunakan React dan Node.js.
+                                Berkontribusi dalam arsitektur dan desain UI/UX.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="relative flex flex-col md:flex-row items-start fade-up">
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 ml-16 md:ml-0">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 card-elegant">
+                            <span class="inline-block px-4 py-1 bg-navy-500 text-gold-400 text-xs font-semibold tracking-wider uppercase rounded-full mb-3">2018 — 2020</span>
+                            <h4 class="text-lg font-serif font-bold text-navy-500 mb-1">Frontend Developer</h4>
+                            <p class="text-gold-500 text-sm font-medium mb-3">Digital Agency DEF</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">
+                                Membangun antarmuka web yang responsif dan interaktif
+                                untuk berbagai klien dari berbagai industri.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[18px] md:left-1/2 md:-translate-x-1/2 timeline-dot z-10 mt-6"></div>
+                    <div class="hidden md:block w-full md:w-1/2 md:pl-12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portofolio" class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <p class="text-gold-400 text-sm font-medium tracking-widest uppercase mb-3">Portofolio</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy-500 mb-6">Proyek Pilihan</h2>
+                <div class="elegant-divider max-w-xs mx-auto">
+                    <div class="w-2 h-2 gold-gradient rounded-full flex-shrink-0"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 card-elegant fade-up">
+                    <div class="h-52 bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center relative">
+                        <i class="fas fa-shopping-cart text-5xl text-gold-400 opacity-40"></i>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-xl font-bold text-navy-500 mb-2">E-Commerce Platform</h4>
+                        <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                            Platform belanja online lengkap dengan payment gateway dan dashboard admin.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">React</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Node.js</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">MongoDB</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-navy-500 font-semibold text-sm hover:text-gold-500 transition-colors group">
+                            Lihat Detail
+                            <i class="fas fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 card-elegant fade-up">
+                    <div class="h-52 bg-gradient-to-br from-slate-700 to-navy-800 flex items-center justify-center relative">
+                        <i class="fas fa-tasks text-5xl text-gold-400 opacity-40"></i>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-xl font-bold text-navy-500 mb-2">Project Management App</h4>
+                        <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                            Aplikasi manajemen proyek dengan fitur kanban board dan kolaborasi tim real-time.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Next.js</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">PostgreSQL</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Socket.io</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-navy-500 font-semibold text-sm hover:text-gold-500 transition-colors group">
+                            Lihat Detail
+                            <i class="fas fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 card-elegant fade-up">
+                    <div class="h-52 bg-gradient-to-br from-navy-600 to-navy-900 flex items-center justify-center relative">
+                        <i class="fas fa-mobile-alt text-5xl text-gold-400 opacity-40"></i>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-xl font-bold text-navy-500 mb-2">Food Delivery App</h4>
+                        <p class="text-slate-500 text-sm mb-4 leading-relaxed">
+                            Aplikasi pesan antar makanan dengan tracking real-time dan sistem review.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Flutter</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Firebase</span>
+                            <span class="bg-slate-100 text-slate-600 text-xs px-3 py-1 rounded-full font-medium">Google Maps</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-navy-500 font-semibold text-sm hover:text-gold-500 transition-colors group">
+                            Lihat Detail
+                            <i class="fas fa-arrow-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <p class="text-gold-400 text-sm font-medium tracking-widest uppercase mb-3">Kontak</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy-500 mb-6">Mari Bicara</h2>
+                <div class="elegant-divider max-w-xs mx-auto">
+                    <div class="w-2 h-2 gold-gradient rounded-full flex-shrink-0"></div>
+                </div>
+                <p class="text-slate-500 mt-6 max-w-xl mx-auto">
+                    Tertarik untuk bekerja sama? Saya siap membantu mewujudkan visi digital Anda.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-12 max-w-5xl mx-auto">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 space-y-6 fade-up">
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-navy-500 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy-500 text-sm mb-1">Lokasi</h4>
+                            <p class="text-slate-400 text-sm">Indonesia (Remote/On-site)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-navy-500 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-envelope text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy-500 text-sm mb-1">Email</h4>
+                            <p class="text-slate-400 text-sm">bintang@example.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-navy-500 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-phone text-gold-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy-500 text-sm mb-1">Telepon</h4>
+                            <p class="text-slate-400 text-sm">+62 XXX-XXXX-XXXX</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <h4 class="font-semibold text-navy-500 text-sm mb-4">Ikuti Saya</h4>
+                        <div class="flex gap-3">
+                            <a href="#" class="social-link w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center text-gold-400" aria-label="GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-link w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center text-gold-400" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-link w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center text-gold-400" aria-label="Twitter">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-link w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center text-gold-400" aria-label="Instagram">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="social-link w-11 h-11 rounded-xl bg-navy-500 flex items-center justify-center text-gold-400" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3 fade-up">
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100">
+                        <form class="space-y-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nama" class="block text-navy-500 text-sm font-medium mb-2">Nama</label>
+                                    <input type="text" id="nama" name="nama" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-200 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition-all outline-none text-sm" placeholder="Nama lengkap" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-navy-500 text-sm font-medium mb-2">Email</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-200 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition-all outline-none text-sm" placeholder="email@domain.com" required>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subjek" class="block text-navy-500 text-sm font-medium mb-2">Subjek</label>
+                                <input type="text" id="subjek" name="subjek" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-200 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition-all outline-none text-sm" placeholder="Subjek pesan">
+                            </div>
+                            <div>
+                                <label for="pesan" class="block text-navy-500 text-sm font-medium mb-2">Pesan</label>
+                                <textarea id="pesan" name="pesan" rows="5" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-200 focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition-all outline-none resize-none text-sm" placeholder="Tulis pesan Anda..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 gold-gradient text-navy-500 font-semibold rounded-lg hover:shadow-lg hover:shadow-gold-400/20 transition-all duration-300 text-sm">
+                                <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i>Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-500 py-16">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="mb-8">
+                <h3 class="font-serif text-3xl font-bold text-white mb-2">Bintang<span class="gold-text">.</span></h3>
+                <p class="text-slate-400">Full Stack Developer & UI/UX Designer</p>
+            </div>
+            <div class="flex justify-center gap-8 mb-10">
+                <a href="#tentang" class="text-slate-400 text-sm hover:text-gold-400 transition-colors">Tentang</a>
+                <a href="#skills" class="text-slate-400 text-sm hover:text-gold-400 transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="text-slate-400 text-sm hover:text-gold-400 transition-colors">Pengalaman</a>
+                <a href="#portofolio" class="text-slate-400 text-sm hover:text-gold-400 transition-colors">Portofolio</a>
+                <a href="#kontak" class="text-slate-400 text-sm hover:text-gold-400 transition-colors">Kontak</a>
+            </div>
+            <div class="border-t border-slate-600 pt-8">
+                <p class="text-slate-500 text-sm">
+                    © 2026 Bintang. Dibuat dengan <i class="fas fa-heart text-gold-400"></i> menggunakan Tailwind CSS
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <button class="chatbot-toggle" id="chatToggle" aria-label="Buka chat">
+        <i class="fas fa-comments" id="chatToggleIcon"></i>
+    </button>
+
+    <div class="chatbot-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="w-10 h-10 rounded-full bg-gold-400 flex items-center justify-center">
+                <i class="fas fa-robot text-navy-500"></i>
+            </div>
+            <div>
+                <div class="font-semibold text-sm">Bintang's Assistant</div>
+                <div class="text-xs text-slate-300"><span class="inline-block w-2 h-2 bg-green-400 rounded-full mr-1"></span>Online</div>
+            </div>
+            <button class="ml-auto text-slate-400 hover:text-white transition-colors" id="chatClose" aria-label="Tutup chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">
+                Halo! 👋 Selamat datang di portofolio Bintang. Ada yang bisa saya bantu?
+            </div>
+        </div>
+        <div class="quick-replies" id="quickReplies">
+            <button class="quick-reply" data-msg="Apa saja keahlian Bintang?">Keahlian</button>
+            <button class="quick-reply" data-msg="Bagaimana cara menghubungi Bintang?">Hubungi</button>
+            <button class="quick-reply" data-msg="Proyek apa saja yang pernah dikerjakan?">Portofolio</button>
+            <button class="quick-reply" data-msg="Berapa tarif jasa Bintang?">Tarif</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ketik pesan..." autocomplete="off">
+            <button class="chat-send-btn" id="chatSend" aria-label="Kirim pesan">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'backdrop-blur-md');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'backdrop-blur-md');
+            }
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Fade-up animation on scroll
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+        // Chatbot Logic
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatToggleIcon = document.getElementById('chatToggleIcon');
+        const quickReplies = document.getElementById('quickReplies');
+
+        let chatOpen = false;
+
+        chatToggle.addEventListener('click', () => {
+            chatOpen = !chatOpen;
+            chatWindow.classList.toggle('active', chatOpen);
+            chatToggleIcon.className = chatOpen ? 'fas fa-times' : 'fas fa-comments';
+            if (chatOpen) chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatOpen = false;
+            chatWindow.classList.remove('active');
+            chatToggleIcon.className = 'fas fa-comments';
+        });
+
+        // Quick replies
+        quickReplies.querySelectorAll('.quick-reply').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sendMessage(btn.dataset.msg);
+            });
+        });
+
+        chatSend.addEventListener('click', () => sendMessage());
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function sendMessage(text) {
+            const msg = text || chatInput.value.trim();
+            if (!msg) return;
+
+            appendBubble(msg, 'user');
+            chatInput.value = '';
+
+            // Hide quick replies after first message
+            quickReplies.style.display = 'none';
+
+            // Show typing indicator
+            const typing = document.createElement('div');
+            typing.className = 'chat-bubble bot';
+            typing.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+            chatMessages.appendChild(typing);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Bot response after delay
+            setTimeout(() => {
+                typing.remove();
+                const reply = getBotReply(msg);
+                appendBubble(reply, 'bot');
+            }, 800 + Math.random() * 700);
+        }
+
+        function appendBubble(text, type) {
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${type}`;
+            bubble.textContent = text;
+            chatMessages.appendChild(bubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotReply(msg) {
+            const lower = msg.toLowerCase();
+
+            if (lower.includes('keahlian') || lower.includes('skill') || lower.includes('teknologi') || lower.includes('bisa')) {
+                return 'Bintang menguasai JavaScript/TypeScript, React, Next.js, Node.js, Python, Django, serta database PostgreSQL dan MongoDB. Tools yang digunakan meliputi Git, Docker, AWS, dan Figma.';
+            }
+            if (lower.includes('hubung') || lower.includes('kontak') || lower.includes('email') || lower.includes('telepon')) {
+                return 'Anda bisa menghubungi Bintang melalui email di bintang@example.com atau mengisi form di bagian Kontak. Tersedia untuk proyek remote maupun on-site di Indonesia.';
+            }
+            if (lower.includes('portofolio') || lower.includes('proyek') || lower.includes('project')) {
+                return 'Bintang pernah mengerjakan E-Commerce Platform (React/Node.js/MongoDB), Project Management App (Next.js/PostgreSQL/Socket.io), dan Food Delivery App (Flutter/Firebase). Silakan lihat bagian Portofolio untuk detailnya.';
+            }
+            if (lower.includes('tarif') || lower.includes('harga') || lower.includes('biaya') || lower.includes('harga')) {
+                return 'Tarif bervariasi tergantung kompleksitas proyek. Silakan hubungi Bintang langsung untuk diskusi dan penawaran harga yang sesuai dengan kebutuhan Anda.';
+            }
+            if (lower.includes('halo') || lower.includes('hai') || lower.includes('hello') || lower.includes('hi')) {
+                return 'Halo! Ada yang ingin Anda ketahui tentang Bintang? Saya bisa membantu info seputar keahlian, pengalaman, portofolio, atau cara menghubungi.';
+            }
+            if (lower.includes('terima kasih') || lower.includes('thanks') || lower.includes('makasih')) {
+                return 'Sama-sama! Jika ada pertanyaan lain, jangan ragu untuk bertanya. 😊';
+            }
+            return 'Terima kasih atas pertanyaannya! Silakan tanyakan tentang keahlian, portofolio, cara menghubungi, atau informasi lainnya seputar Bintang.';
+        }
+    </script>
+</body>
+</html>
